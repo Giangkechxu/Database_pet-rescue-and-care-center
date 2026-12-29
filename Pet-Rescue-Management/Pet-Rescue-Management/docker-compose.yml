@@ -1,0 +1,19 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: pet-rescue-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: local_dev_password
+    ports:
+      - "3307:3306"
+    volumes:
+      - pet_rescue_mysql_data:/var/lib/mysql
+      - ./database/01_create_database.sql:/docker-entrypoint-initdb.d/01_create_database.sql:ro
+      - ./database/seed/02a_seed_catalog_and_pets.sql:/docker-entrypoint-initdb.d/02a_seed_catalog_and_pets.sql:ro
+      - ./database/seed/02b_seed_shelter_care_medical.sql:/docker-entrypoint-initdb.d/02b_seed_shelter_care_medical.sql:ro
+      - ./database/seed/02c_seed_adoption_donations.sql:/docker-entrypoint-initdb.d/02c_seed_adoption_donations.sql:ro
+      - ./database/seed/02d_seed_expenses.sql:/docker-entrypoint-initdb.d/02d_seed_expenses.sql:ro
+      - ./database/03_validate_database.sql:/docker-entrypoint-initdb.d/03_validate_database.sql:ro
+volumes:
+  pet_rescue_mysql_data:
